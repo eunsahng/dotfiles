@@ -1,0 +1,23 @@
+# =========================================================================
+# ARCH LINUX FZF & VI MODE INTEGRATION
+# =========================================================================
+
+# 1. Arch Linux 전용 fzf 셸 통합 스크립트 로드
+# (pacman 설치 시 제공되는 공식 셸 인테그레이션을 불러옵니다)
+if command -v fzf >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
+fi
+
+# 2. fzf 출력 스타일 커스텀 
+# (터미널 아래쪽에 40% 크기로 정밀 팝업, Vi 테마와 어울리는 Sharp 보더 적용)
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border=sharp"
+
+# 3. Vi 키 바인딩 핵심 연동 (중요: set -o vi 설정 코드 아래에 위치해야 안전합니다)
+if [[ "$SHELLOPTS" =~ "vi" ]]; then
+    # [vi 모드] Ctrl + R -> fzf 히스토리 검색
+    bind -m vi -x '"\C-r": __fzf_history__'
+
+    # [명령 모드] '/' -> fzf 히스토리 검색
+    bind -m vi-command -x '"/": __fzf_history__'
+fi
+
