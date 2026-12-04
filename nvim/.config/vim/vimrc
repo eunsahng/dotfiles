@@ -1,0 +1,76 @@
+set runtimepath+=~/.config/vim
+let $VIMINFO = expand('~/.config/vim/viminfo')
+set viminfo+=n$VIMINFO
+
+
+" --- 외관 ---
+set termguicolors   " RGB 색상 사용.
+set number          " 줄번호 표시
+set cursorline      " 커서 위치 줄 강조
+set cursorcolumn
+set laststatus=2    " 상태 표시줄 항상 표시
+set encoding=utf8   " 인코딩 UTF-8
+syntax on           " 문법 강조 On
+" ↓ 상태 표시줄 색상
+highlight StatusLine term=bold,reverse cterm=bold,reverse gui=bold,reverse guifg=#FFFFFF guibg=#000000
+" ↓ 일반 줄 번호 색상 (회색 계열)
+highlight LineNr guifg=#FFA000 guibg=#404040
+" ↓ 현재 커서가 위치한 줄 번호 색상
+highlight CursorLineNr guifg=#00FFFF guibg=#666666 term=underline cterm=underline
+" ↓ 현재 커서가 위치한 줄 색상
+highlight CursorLine guibg=#000000 term=underline cterm=none
+highlight CursorColumn guibg=#000000 term=underline cterm=none
+
+" ↓ 후행 공백 하이하이트
+set list                        " 보이지 않는 문자 표시 활성화
+set listchars=tab:>-,trail:·    " 탭은 >-로, 후행 공백은 ·(가운데 점)으로 표시
+highlight SpecialChar term=strikethrough
+
+
+" --- 언어별 맞춤 설정 (autocmd) ---
+filetype plugin indent on   " 파일 형식별 플러그인 및 들여쓰기 활성화
+augroup filetype_settings
+    autocmd!
+
+    " ↓ C/C++: 4칸 들여쓰기, C 스타일 인덴트 적용
+    autocmd FileType cpp,c setlocal ts=4 sw=4 sts=4 et cindent
+
+    " ↓ Python: PEP8 기준 4칸 공백 (Tab 사용 지양)
+    autocmd FileType python setlocal ts=4 sw=4 sts=4 et autoindent
+
+    " ↓ HTML/CSS: 2칸 들여쓰기
+    autocmd FileType html,css setlocal ts=2 sw=2 sts=2 et autoindent
+
+    " ↓ JSON: 2칸 들여쓰기 및 구문 분석 최적화
+    autocmd FileType json setlocal ts=2 sw=2 sts=2 et autoindent
+augroup END
+
+
+
+" --- 편집 및 들여쓰기 ---
+set autoindent      " 자동 들여쓰기
+set smartindent     " smart 들여쓰기
+set tabstop=4       " Tab 크기 = 4칸
+set shiftwidth=4    " 자동 들여쓰기 4칸
+set expandtab       " Tab -> Space
+set mouse=a         " 마우스 사용
+
+
+
+" --- 검색 ---
+set hlsearch        " 검색 결과 하이라이트
+set ignorecase      " 검색 시 대소문자 구분 X
+set smartcase       " 대문자 포함된 검색어는 대소문자 구분
+
+
+
+" --- 복붙 ---
+" ↓ [클립보드] 비주얼 모드에서 Ctrl+c로 복사 (wl-copy 사용)
+vnoremap <C-c> :w !wl-copy<CR><CR>
+" ↓ [클립보드] 일반 모드에서 Ctrl+Shift+V로 붙여넣기
+nnoremap <C-S-v> :set paste<CR>:.!wl-paste<CR>:set nopaste<CR>
+" ↓ [클립보드] 입력 모드에서 Ctrl+Shift+V로 붙여넣기
+inoremap <C-S-v> <C-r>+
+" ↓ 터미널에서 Ctrl+Shift+V로 붙여넣을 때 들여쓰기 망가짐 방지
+set pastetoggle=<F11>
+

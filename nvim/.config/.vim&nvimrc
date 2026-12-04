@@ -1,0 +1,75 @@
+" :help <Command> 로 도움말 확인 가능.
+
+set termguicolors
+set nocompatible
+set mouse=a
+syntax on
+set encoding=utf-8
+set backspace=indent,eol,start
+set autoread
+set cedit=<Esc>
+set laststatus=2
+set nrformats=alpha,octal,hex,bin	" <C-a>, <C-x> 증감 대상이 되는 숫자의 패턴을 지정
+nnoremap <A-+> <C-a>
+nnoremap <A--> <C-x>
+set linebreak
+set wrap
+nnoremap <C-l> :set wrap!<CR>
+set scrolloff=10
+set sidescroll=1
+set sidescrolloff=16
+set showbreak=\\->\ 
+
+set showmatch
+" ↓ 검색 결과, 검색어와 매치된 문자열에 강조 표시
+" ↓ 검색 결과를 확인한 다음 강조 표시를 끄고 싶다면 :noh
+" ↓ 물론 다음 검색 때에는 다시 강조 표시 됨
+set hlsearch
+set incsearch
+set ignorecase	" 검색시 대소문자 무시
+set wildignorecase
+set smartcase	" 검색어에 대문자가 포함되어 있다면 대소문자를 무시하지 않음
+set history=120
+noh
+
+
+set autoindent
+set smartindent
+set tabstop=2
+set shiftwidth=2
+set smarttab
+set whichwrap+=h,l
+set wildmenu
+
+" ==========================================
+" 공백 문자 렌더링
+" ==========================================
+set list		" 공백 문자 표시 기능 켜기
+
+" 탭은 >- 기호로,
+" 모든 일반 공백(space)과 끝 공백(trail)은 ·로,
+" 등등 표시 (보면 알거임)
+set listchars=tab:>-,space:·,trail:·,extends:>,precedes:<,conceal:↓,nbsp:␣
+
+" [Ctrl]+[W] 키로 공백 문자 표시 On/Off 설정
+nnoremap <C-w> :set list!<CR>
+
+" ==========================================
+" 괄호 설정
+" ==========================================
+set mps=(:),{:},[:],<:>,〔:〕,〈:〉,《:》,「:」,『:』,【:】,［:］,｛:｝,‘:’,“:”
+
+" ==========================================
+" 특정 파일 형식별 탭 크기 설정 (Tab = 2)
+" ==========================================
+" JSON, HTML, CSS, JavaScript 파일 탭 크기를 2칸으로 변경
+autocmd FileType json,html,css,javascript,lua setlocal tabstop=2 shiftwidth=2
+
+" ==========================================
+" 줄 번호 및 현재 줄 강조 색상 지정
+" ==========================================
+set number
+set numberwidth=4	" 줄 번호의 width를 설정
+set cursorline		" 현재 줄 강조 활성화
+" set cursorcolumn
+nnoremap <C-n> :set relativenumber!<CR>
