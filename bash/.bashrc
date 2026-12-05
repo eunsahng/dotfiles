@@ -8,6 +8,7 @@ alias vi='nvim'
 alias bat='bat --style=full --pager="less -RF"'
 alias snvim='sudo -E nvim'
 alias iless='iconv -f CP949 -t UTF-8 | less'
+alias stow='stow -d ~/dotfiles/ -t ~/'
 
 test "$TERM" = 'linux' && export LANG='' || export LANG='C.UTF-8'
 test "$DISPLAY" = 'needs-to-be-defined' && export DISPLAY='localhost:0.0'

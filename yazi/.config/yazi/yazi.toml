@@ -25,3 +25,5 @@ prepend_previewers = [
 prepend_preloaders = [
   { url = "*.md",   run = 'faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dracula -- "$1"' },
 ]
+
+
