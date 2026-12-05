@@ -1,0 +1,10 @@
+// https://yalter.github.io/niri/Configuration:-Introduction
+prefer-no-csd
+
+include "config/env.kdl"
+include "config/input.kdl"
+include "config/output.kdl"
+include "config/layout.kdl"
+include "config/autostart.kdl"
+include "config/window-rule.kdl"
+include "config/keybinds.kdl"

@@ -1,0 +1,69 @@
+window-rule {
+    match app-id="(pavucontrol|blueman-manager|nm-connection-editor)"
+    open-floating true
+    
+    // 기본 생성 위치를 화면 중앙으로 설정
+    default-column-width { fixed 600; }
+    default-window-height { fixed 450; }
+}
+
+window-rule {
+	clip-to-geometry true
+	geometry-corner-radius 8
+}
+
+window-rule {
+	match app-id="(Alacritty|foot|kitty|Konsole)"
+	default-column-width { fixed 851; }
+}
+
+window-rule {
+	match app-id="Mathematica"
+	open-floating true
+}
+
+window-rule {
+	match app-id="Mathematica" title=" - Wolfram Mathematica 12.1$"
+	open-floating false
+	default-column-width { fixed 851; }
+}
+
+window-rule {
+	match app-id="io.veyon.veyon-master" title="^Veyon$"
+	open-floating true
+}
+
+window-rule {
+	match app-id="org.gnome.Showtime" title="^Video Player$"
+	geometry-corner-radius 0
+	border { off; }
+	default-column-width { fixed 1920; }
+}
+
+window-rule {
+	match app-id="mpv" title=" - mpv$"
+	geometry-corner-radius 0
+	border { off; }
+	default-column-width { fixed 1920; }
+}
+
+window-rule {
+	match app-id="Vncviewer" title=" - TigerVNC$"
+	geometry-corner-radius 0
+	border { off; }
+	default-column-width { fixed 1920; }
+}
+
+window-rule {
+	match app-id="io.veyon.veyon-master" title=" - Veyon Remote Access$"
+	geometry-corner-radius 0
+	border { off; }
+	default-column-width { fixed 1920; }
+}
+
+window-rule {
+	match app-id="wlroots"
+	geometry-corner-radius 0
+	border { off; }
+	default-column-width { proportion 1.0; }
+}

@@ -1,0 +1,121 @@
+
+/-binds { /*!!WHEN!!HOTKEYS!!DISABLED!!*/
+	Mod+Escape allow-inhibiting=true { spawn "~/.config/niri/switch" "on"; }
+	Mod+Alt+Escape allow-inhibiting=true { toggle-keyboard-shortcuts-inhibit; }
+}
+
+binds {
+    Mod+Alt+Slash { show-hotkey-overlay; }
+    Mod+Slash { spawn "fuzzel"; }
+    Mod+Return { spawn "kitty"; }
+    Mod+F { spawn "firefox"; }
+    Mod+E { spawn "ski"; }
+    Mod+Backspace { toggle-overview; }
+    Mod+Alt+F { maximize-window-to-edges; }
+    Mod+Shift+T hotkey-overlay-title="Toggle Tiling or Floating" { toggle-window-floating; }
+    Mod+Ctrl+T hotkey-overlay-title="Focus Tiling or Floating" {
+        switch-focus-between-floating-and-tiling; }
+
+    Mod+Alt+Q hotkey-overlay-title="Logout" { quit; }
+    Mod+Q hotkey-overlay-title="Close the Window" repeat=false { close-window; }
+    Mod+Z hotkey-overlay-title="Power off Monitors" { power-off-monitors; }
+    Mod+Alt+Z hotkey-overlay-title="Suspend the System" { spawn "systemctl" "suspend"; }
+    Mod+Alt+Space hotkey-overlay-title="Center focused column" { center-column; }
+
+    XF86MonBrightnessDown { spawn "serpantinum" "brightness" "lower"; }
+    XF86MonBrightnessUp { spawn "serpantinum" "brightness" "raise"; }
+
+    Print { spawn "serpantinum" "screenshot"; }
+    Shift+Print { spawn "serpantinum" "screenshot" "--edit"; }
+    Super+Print { spawn "serpantinum" "screenshot" "--full"; }
+    Super+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
+
+    XF86PowerOff { spawn "serpantinum" "lock"; }
+    Mod+Alt+L { spawn "serpantinum" "lock"; }
+
+    Mod+Space { spawn "playerctl" "play-pause"; }
+    XF86AudioPause { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86AudioMicMute { spawn "serpantinum" "volume" "mic-toggle"; }
+    XF86AudioMute { spawn "serpantinum" "volume" "mute-toggle"; }
+    XF86AudioLowerVolume { spawn "serpantinum" "volume" "lower"; }
+    XF86AudioRaiseVolume { spawn "serpantinum" "volume" "raise"; }
+
+    Mod+A { spawn "serpantinum" "msg" "toggle" "volume"; }
+    Mod+B { spawn "serpantinum" "msg" "toggle" "system"; }
+    Mod+C { spawn "serpantinum" "msg" "toggle" "calendar"; }
+    Mod+D { spawn "serpantinum" "msg" "toggle" "launcher"; }
+    Mod+R { spawn "serpantinum" "reload"; }
+    Mod+M { spawn "serpantinum" "msg" "toggle" "music"; }
+    Mod+N { spawn "serpantinum" "msg" "toggle" "network"; }
+    Mod+S { spawn "serpantinum" "msg" "toggle" "settings"; }
+    Mod+V { spawn "serpantinum" "msg" "toggle" "clipboard"; }
+    Mod+W { spawn "serpantinum" "msg" "toggle" "wallpaper"; }
+
+
+// # Move Focus: Mmod + HJKL
+    Mod+H hotkey-overlay-title="Move Focus Left" { focus-column-or-monitor-left; }
+    Mod+L hotkey-overlay-title="Move Focus Right" { focus-column-or-monitor-right; }
+    Mod+K hotkey-overlay-title="Move Focus Up" { focus-window-or-workspace-up; }
+    Mod+J hotkey-overlay-title="Move Focus Down" { focus-window-or-workspace-down; }
+
+// # Move Column: Mod + Ctrl + HJKL
+    Mod+Ctrl+H hotkey-overlay-title="Move Column Left" { move-column-left-or-to-monitor-left; }
+    Mod+Ctrl+J hotkey-overlay-title="Move Column Down" { move-column-to-workspace-down; }
+    Mod+Ctrl+K hotkey-overlay-title="Move Column Up" { move-column-to-workspace-up; }
+    Mod+Ctrl+L hotkey-overlay-title="Move Column Right" { move-column-right-or-to-monitor-right; }
+
+// # Move Window: Mod + Shift + HJKL
+    Mod+Shift+H hotkey-overlay-title="Move Window Left"  { consume-or-expel-window-left; }
+    Mod+Shift+J hotkey-overlay-title="Move Window Down"  { move-window-down; }
+    Mod+Shift+K hotkey-overlay-title="Move Window Up"    { move-window-up; }
+    Mod+Shift+L hotkey-overlay-title="Move Window Right" { consume-or-expel-window-right; }
+
+// Resize Column&Window: Mod + Ctrl + Shift + HJKL
+    Mod+Ctrl+Shift+H hotkey-overlay-title="Decrease Column Width" { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+J hotkey-overlay-title="Increase Window Height" { set-window-height "+5%"; }
+    Mod+Ctrl+Shift+K hotkey-overlay-title="Decrease Window Height" { set-window-height "-5%"; }
+    Mod+Ctrl+Shift+L hotkey-overlay-title="Increase Column Width" { switch-preset-column-width; }
+
+// Move Workspace Focus: Mod + YUIO (just above HJKL)
+//    Mod+Y { focus-monitor-left; }
+//    Mod+U { focus-workspace-down; }
+//    Mod+I { focus-workspace-up; }
+//    Mod+O { focus-monitor-right; }
+
+// Move Workspace: Mod + Ctrl + YUIO (just above HJKL)
+//    Mod+Ctrl+Y { move-workspace-to-monitor-left; }
+//    Mod+Ctrl+U { move-workspace-down; }
+//    Mod+Ctrl+I { move-workspace-up; }
+//    Mod+Ctrl+O { move-workspace-to-monitor-right; }
+//    Mod+Ctrl+N { move-column-to-workspace 255; }
+
+    Mod+1 { spawn "serpantinum" "msg" "workspace" "1"; }
+    Mod+2 { spawn "serpantinum" "msg" "workspace" "2"; }
+    Mod+3 { spawn "serpantinum" "msg" "workspace" "3"; }
+    Mod+4 { spawn "serpantinum" "msg" "workspace" "4"; }
+    Mod+5 { spawn "serpantinum" "msg" "workspace" "5"; }
+    Mod+6 { spawn "serpantinum" "msg" "workspace" "6"; }
+    Mod+7 { spawn "serpantinum" "msg" "workspace" "7"; }
+    Mod+8 { spawn "serpantinum" "msg" "workspace" "8"; }
+    Mod+9 { spawn "serpantinum" "msg" "workspace" "9"; }
+    Mod+0 { spawn "serpantinum" "msg" "workspace" "10"; }
+
+    Mod+Shift+1 { spawn "serpantinum" "msg" "workspace" "1" "move"; }
+    Mod+Shift+2 { spawn "serpantinum" "msg" "workspace" "2" "move"; }
+    Mod+Shift+3 { spawn "serpantinum" "msg" "workspace" "3" "move"; }
+    Mod+Shift+4 { spawn "serpantinum" "msg" "workspace" "4" "move"; }
+    Mod+Shift+5 { spawn "serpantinum" "msg" "workspace" "5" "move"; }
+    Mod+Shift+6 { spawn "serpantinum" "msg" "workspace" "6" "move"; }
+    Mod+Shift+7 { spawn "serpantinum" "msg" "workspace" "7" "move"; }
+    Mod+Shift+8 { spawn "serpantinum" "msg" "workspace" "8" "move"; }
+    Mod+Shift+9 { spawn "serpantinum" "msg" "workspace" "9" "move"; }
+    Mod+Shift+0 { spawn "serpantinum" "msg" "workspace" "10" "move"; }
+
+// Keyboard Shortcuts
+    Mod+Escape allow-inhibiting=true hotkey-overlay-title="Toggle Keyboard Shortcuts" {
+        spawn "~/.config/niri/switch" "off"; }
+    Mod+Alt+Escape allow-inhibiting=true { toggle-keyboard-shortcuts-inhibit; }
+}

@@ -1,0 +1,44 @@
+layout {
+	gaps 4
+	center-focused-column "never" // always never on-overflow
+	always-center-single-column
+
+	default-column-width {}
+
+	focus-ring {
+		width 2
+		active-gradient from="#7aa2f7" to="#bb9af7" angle=45
+		inactive-color "#24283b"
+	}
+
+	shadow {
+		on
+		softness 16
+		spread 1
+		draw-behind-window false
+		offset x=0 y=0
+		color "#1a1b2688"
+	}
+
+	insert-hint {
+		color "#41486844"
+	}
+
+	preset-column-widths {
+		fixed 212
+		fixed 425
+		fixed 638
+		fixed 851
+		fixed 1065
+		fixed 1278 // proportion 0.5
+		fixed 1491
+		fixed 1704
+		fixed 1920
+		proportion 1.0
+	}
+}
+
+layer-rule {
+    match namespace="^wallpaper-overview$"
+    place-within-backdrop true
+}
