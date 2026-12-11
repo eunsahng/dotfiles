@@ -1,0 +1,5 @@
+# nvim plugin 정보 json
+nvim/.config/nvim/lazy-lock.json
+
+# 임시 commit message 저장 파일
+.commit-message
