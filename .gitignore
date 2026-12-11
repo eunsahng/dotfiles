@@ -3,3 +3,7 @@ nvim/.config/nvim/lazy-lock.json
 
 # 임시 commit message 저장 파일
 .commit-message
+
+# 동적으로 링크되는 yazi 플러그인 제외
+yazi/.config/yazi/plugins/*.yazi
+
